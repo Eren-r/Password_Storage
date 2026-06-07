@@ -26,12 +26,12 @@ def register_user():
 
     with open(FILE_NAME, "a") as f:
         f.write(f"Username: {username}\nEncrypted Password: {encrypted_password}\n\n")
-    print("✅ User registered with encrypted password!\n")
+    print("User registered with encrypted password!\n")
 
 def delete_user():
     username_to_delete = input("Enter the username to delete: ")
     if not os.path.exists(FILE_NAME):
-        print("⚠️ File not found.\n")
+        print("File not found.\n")
         return
 
     with open(FILE_NAME, "r") as file:
@@ -56,24 +56,24 @@ def delete_user():
         file.writelines(new_lines)
 
     if deleted:
-        print("🗑️ User deleted successfully!\n")
+        print("User deleted successfully!\n")
     else:
-        print("❌ Username not found.\n")
+        print("Username not found.\n")
 
 def view_users():
-    entered_password = input("🔐 Enter master password to view credentials: ")
+    entered_password = input("Enter master password to view credentials: ")
     if entered_password != MASTER_PASSWORD:
-        print("❌ Access Denied! Wrong master password.\n")
+        print("Access Denied! Wrong master password.\n")
         return
 
     if not os.path.exists(FILE_NAME):
-        print("⚠️ No data found.\n")
+        print("No data found.\n")
         return
 
     with open(FILE_NAME, "r") as f:
         content = [line.strip() for line in f if line.strip() != ""]
 
-    print("📁 Stored Users with Decrypted Passwords:")
+    print("Stored Users with Decrypted Passwords:")
     i = 0
     while i < len(content):
         try:
@@ -81,12 +81,12 @@ def view_users():
                 username = content[i].split("Username: ")[1]
                 encrypted_pass = content[i+1].split("Encrypted Password: ")[1]
                 decrypted_pass = fernet.decrypt(encrypted_pass.encode()).decode()
-                print(f"👤 Username: {username}, 🔑 Password: {decrypted_pass}")
+                print(f"👤 Username: {username}, Password: {decrypted_pass}")
                 i += 2
             else:
                 i += 1
         except Exception as e:
-            print(f"⚠️ Skipped a corrupted entry: {e}")
+            print(f"Skipped a corrupted entry: {e}")
             i += 1
 
 def main():
@@ -106,10 +106,10 @@ def main():
         elif choice == "3":
             delete_user()
         elif choice == "4":
-            print("👋 Goodbye!")
+            print("Goodbye!")
             break
         else:
-            print("❌ Invalid choice. Try again.")
+            print("Invalid choice. Try again.")
 
 if __name__ == "__main__":
     main()
